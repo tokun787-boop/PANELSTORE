@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Store Panel</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 15px 30px;
+            max-width: 850px;
+            margin: 0 auto 25px auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .navbar .brand {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .brand i {
+            color: #667eea;
+        }
+
+        .navbar .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .navbar .user-info span {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            background: rgba(255, 107, 107, 0.15);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 107, 107, 0.25);
+            border-color: #ff6b6b;
+        }
+
+        .btn-logout i {
+            margin-right: 6px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 850px;
+            width: 100%;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header .store-icon {
+            font-size: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .webhook-status {
+            background: rgba(46, 213, 115, 0.08);
+            border: 1px solid rgba(46, 213, 115, 0.2);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            flex-wrap: wrap;
+        }
+
+        .webhook-status i {
+            color: #2ed573;
+            font-size: 18px;
+        }
+
+        .webhook-status .webhook-url {
+            color: #fff;
+            font-weight: 600;
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 4px 12px;
+            border-radius: 8px;
+            word-break: break-all;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group label i {
+            margin-right: 8px;
+            color: #667eea;
+        }
+
+        .form-group label .required {
+            color: #ff6b6b;
+            margin-left: 4px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.15);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        .form-group select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(118, 75, 162, 0.08));
+            border: 2px solid rgba(102, 126, 234, 0.15);
+            border-radius: 18px;
+            padding: 25px;
+            margin: 20px 0 25px 0;
+            transition: all 0.3s ease;
+        }
+
+        .contact-section:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.12), rgba(118, 75, 162, 0.12));
+        }
+
+        .contact-section .section-title {
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-section .section-title i {
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .contact-method {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 18px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .contact-method:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-method .method-label {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-method .method-label i {
+            font-size: 18px;
+        }
+
+        .contact-method .method-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            pointer-events: auto !important;
+            cursor: text !important;
+        }
+
+        .contact-method .method-input:focus {
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.1);
+        }
+
+        .contact-method .method-input::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .contact-method .method-input.wa-input:focus {
+            border-color: #25d366;
+        }
+
+        .contact-method .method-input.discord-input:focus {
+            border-color: #5865f2;
+        }
+
+        .contact-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-wa {
+            background: rgba(37, 211, 102, 0.2);
+            color: #25d366;
+            border: 1px solid rgba(37, 211, 102, 0.2);
+        }
+
+        .badge-discord {
+            background: rgba(88, 101, 242, 0.2);
+            color: #5865f2;
+            border: 1px solid rgba(88, 101, 242, 0.2);
+        }
+
+        .contact-hint {
+            margin-top: 14px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.25);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .contact-hint i {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .discount-section {
+            background: rgba(255, 107, 107, 0.08);
+            border: 2px dashed rgba(255, 107, 107, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .discount-section.active {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.15);
+        }
+
+        .discount-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+        }
+
+        .discount-toggle input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #ff6b6b;
+            cursor: pointer;
+        }
+
+        .discount-fields {
+            margin-top: 15px;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .discount-fields.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .file-upload-area {
+            border: 2px dashed rgba(102, 126, 234, 0.4);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .file-upload-area:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .file-upload-area i {
+            font-size: 40px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .file-upload-area p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .file-upload-area .file-count {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .file-upload-area .supported-formats {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .file-upload-area .rule-info {
+            color: rgba(255, 159, 67, 0.6);
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .file-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .file-preview .preview-item {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .file-preview .preview-item img,
+        .file-preview .preview-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .file-preview .preview-item .file-type-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 9px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .file-preview .preview-item .file-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            font-size: 10px;
+            padding: 4px 8px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-preview .preview-item .remove-btn {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #ff6b6b;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .file-preview .preview-item .remove-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .file-preview .preview-item.video-item {
+            border-color: rgba(255, 107, 107, 0.4);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit i {
+            font-size: 20px;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .status-message {
+            margin-top: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .status-message.success {
+            display: block;
+            background: rgba(46, 213, 115, 0.15);
+            border: 1px solid #2ed573;
+            color: #2ed573;
+        }
+
+        .status-message.error {
+            display: block;
+            background: rgba(255, 107, 107, 0.15);
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .status-message.loading {
+            display: block;
+            background: rgba(102, 126, 234, 0.15);
+            border: 1px solid #667eea;
+            color: #667eea;
+        }
+
+        .info-box {
+            background: rgba(255, 159, 67, 0.08);
+            border: 1px solid rgba(255, 159, 67, 0.2);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-top: 8px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .info-box i {
+            color: #ff9f43;
+            margin-right: 6px;
+        }
+
+        /* Checkbox @everyone */
+        .mention-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 5px;
+            flex-wrap: wrap;
+        }
+
+        .mention-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .mention-group label i {
+            color: #ff6b6b;
+        }
+
+        .mention-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #ff6b6b;
+            cursor: pointer;
+        }
+
+        .mention-group .tag-preview {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+                padding: 15px 20px;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .webhook-status {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .file-preview .preview-item {
+                width: 80px;
+                height: 80px;
+            }
+
+            .mention-group {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <i class="fas fa-store"></i>
+            Store Panel
+        </div>
+        <div class="user-info">
+            <span><i class="fas fa-user-shield"></i> Admin</span>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <div class="store-icon">
+                <i class="fas fa-store"></i>
+            </div>
+            <h1>🚀 Dashboard Admin</h1>
+            <p>Post produk ke channel Discord dengan 1 embed + attachment</p>
+        </div>
+
+        <div class="webhook-status" id="webhookStatus">
+            <i class="fas fa-check-circle"></i>
+            <span>Webhook terkonfigurasi:</span>
+            <span class="webhook-url" id="webhookDisplay">Memuat...</span>
+        </div>
+
+        <form id="productForm" enctype="multipart/form-data">
+            <!-- Nama Produk -->
+            <div class="form-group">
+                <label><i class="fas fa-tag"></i> Nama Produk <span class="required">*</span></label>
+                <input type="text" id="productName" placeholder="Contoh: Premium Package" required>
+            </div>
+
+            <!-- Harga & Stok -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Harga (Rp) <span class="required">*</span></label>
+                    <input type="number" id="price" placeholder="100000" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-boxes"></i> Stok</label>
+                    <input type="number" id="stock" placeholder="10" value="10">
+                </div>
+            </div>
+
+            <!-- Tag User + @everyone -->
+            <div class="form-group">
+                <label><i class="fas fa-at"></i> Mention</label>
+                <div class="mention-group">
+                    <label>
+                        <input type="checkbox" id="mentionEveryone">
+                        <i class="fas fa-bullhorn"></i> @everyone
+                    </label>
+                    <label>
+                        <i class="fas fa-user-tag"></i> atau
+                    </label>
+                    <input type="text" id="tagUser" placeholder="User ID atau @username" style="flex:1; min-width:150px; padding:8px 14px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; color:#fff; font-size:14px; outline:none;">
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    Centang @everyone untuk mention semua member, atau isi User ID / @username untuk tag spesifik
+                </div>
+            </div>
+
+            <!-- Contact Section - HUBUNGI PENJUAL -->
+            <div class="contact-section">
+                <div class="section-title">
+                    <i class="fas fa-headset"></i>
+                    Hubungi Penjual
+                    <span style="font-size: 12px; color: rgba(255,255,255,0.3); font-weight: 400;">(opsional)</span>
+                </div>
+                <div class="contact-methods">
+                    <div class="contact-method wa-method" onclick="focusInput('contactWA')">
+                        <div class="method-label">
+                            <i class="fab fa-whatsapp" style="color: #25d366;"></i>
+                            <span class="contact-badge badge-wa">WhatsApp</span>
+                        </div>
+                        <input type="text" class="method-input wa-input" id="contactWA" placeholder="Contoh: 08123456789">
+                    </div>
+
+                    <div class="contact-method discord-method" onclick="focusInput('contactDiscord')">
+                        <div class="method-label">
+                            <i class="fab fa-discord" style="color: #5865f2;"></i>
+                            <span class="contact-badge badge-discord">Discord</span>
+                        </div>
+                        <input type="text" class="method-input discord-input" id="contactDiscord" placeholder="Contoh: user#1234">
+                    </div>
+                </div>
+                <div class="contact-hint">
+                    <i class="fas fa-info-circle"></i>
+                    Klik kolom untuk mengisi, cukup isi salah satu
+                </div>
+            </div>
+
+            <!-- Deskripsi -->
+            <div class="form-group">
+                <label><i class="fas fa-align-left"></i> Deskripsi Produk <span class="required">*</span></label>
+                <textarea id="description" placeholder="Spesifikasi produk, keunggulan, dll..." rows="3" required></textarea>
+            </div>
+
+            <!-- Discount Section -->
+            <div class="discount-section" id="discountSection">
+                <div class="discount-toggle">
+                    <input type="checkbox" id="discountToggle">
+                    <label for="discountToggle" style="cursor: pointer;">
+                        <i class="fas fa-tags"></i> Aktifkan Diskon
+                    </label>
+                </div>
+                <div class="discount-fields" id="discountFields">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-percent"></i> Persentase Diskon</label>
+                            <input type="number" id="discountPercent" placeholder="20" min="1" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Masa Berlaku</label>
+                            <input type="text" id="discountValid" placeholder="7 hari">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload File -->
+            <div class="form-group">
+                <label><i class="fas fa-upload"></i> Upload File <span class="required">*</span></label>
+                <div class="file-upload-area" id="fileUploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Klik atau drag untuk upload file</p>
+                    <div class="file-count" id="fileCount">0 file</div>
+                    <div class="supported-formats">Support: JPG, PNG, GIF, MP4, WEBM, MOV (max 25MB)</div>
+                    <div class="rule-info">📸 Foto: max 10 | 🎬 Video: max 1</div>
+                    <input type="file" id="fileInput" accept="image/*,video/*" multiple style="display: none;">
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    Upload foto (max 10) atau video (max 1). Total file max 10.
+                </div>
+                <div class="file-preview" id="filePreview"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <i class="fas fa-paper-plane"></i>
+                Post ke Store
+            </button>
+        </form>
+
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <script>
+        // ⚠️ GANTI DENGAN WEBHOOK ASLI KAMU ⚠️
+        const WEBHOOK_ASLI = 'https://discord.com/api/webhooks/1518756144418525326/qTvDhfrUhdJLVAAs6qREjHhzgt2o8leXy0uvImeg1stNmXvKG9lJyFFO41jkJfRApZRZ';
+
+        function focusInput(id) {
+            document.getElementById(id).focus();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const form = document.getElementById('productForm');
+            const productName = document.getElementById('productName');
+            const price = document.getElementById('price');
+            const stock = document.getElementById('stock');
+            const description = document.getElementById('description');
+            const fileInput = document.getElementById('fileInput');
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            const filePreview = document.getElementById('filePreview');
+            const fileCount = document.getElementById('fileCount');
+            const discountToggle = document.getElementById('discountToggle');
+            const discountFields = document.getElementById('discountFields');
+            const discountPercent = document.getElementById('discountPercent');
+            const discountValid = document.getElementById('discountValid');
+            const statusMessage = document.getElementById('statusMessage');
+            const submitBtn = document.getElementById('submitBtn');
+            const webhookDisplay = document.getElementById('webhookDisplay');
+            const tagUser = document.getElementById('tagUser');
+            const mentionEveryone = document.getElementById('mentionEveryone');
+
+            const contactWA = document.getElementById('contactWA');
+            const contactDiscord = document.getElementById('contactDiscord');
+
+            let selectedFiles = [];
+            let webhookUrl = WEBHOOK_ASLI;
+            const MAX_FILES = 10;
+            const MAX_VIDEO = 1;
+
+            // Tampilkan webhook
+            const masked = webhookUrl.replace(/(.{8}).*(.{4})/, '$1...$2');
+            webhookDisplay.textContent = masked + ' ✅';
+            webhookDisplay.style.color = '#2ed573';
+
+            window.logout = function() {
+                sessionStorage.removeItem('isLoggedIn');
+                window.location.href = 'index.html';
+            };
+
+            discountToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    discountFields.classList.add('show');
+                    document.getElementById('discountSection').classList.add('active');
+                } else {
+                    discountFields.classList.remove('show');
+                    document.getElementById('discountSection').classList.remove('active');
+                }
+            });
+
+            // File upload handling
+            fileUploadArea.addEventListener('click', () => {
+                if (selectedFiles.length < MAX_FILES) fileInput.click();
+                else showStatus('error', `⚠️ Maksimal ${MAX_FILES} file!`);
+            });
+
+            fileUploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileUploadArea.style.borderColor = '#667eea';
+                fileUploadArea.style.background = 'rgba(102, 126, 234, 0.1)';
+            });
+
+            fileUploadArea.addEventListener('dragleave', () => {
+                fileUploadArea.style.borderColor = 'rgba(102, 126, 234, 0.4)';
+                fileUploadArea.style.background = 'transparent';
+            });
+
+            fileUploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUploadArea.style.borderColor = 'rgba(102, 126, 234, 0.4)';
+                fileUploadArea.style.background = 'transparent';
+                handleFiles(e.dataTransfer.files);
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                handleFiles(e.target.files);
+                fileInput.value = '';
+            });
+
+            function handleFiles(files) {
+                const remaining = MAX_FILES - selectedFiles.length;
+                const toAdd = Math.min(files.length, remaining);
+
+                if (toAdd === 0) {
+                    showStatus('error', `⚠️ Maksimal ${MAX_FILES} file!`);
+                    return;
+                }
+
+                let videoCount = selectedFiles.filter(f => f.type.startsWith('video/')).length;
+
+                for (let i = 0; i < toAdd; i++) {
+                    const file = files[i];
+                    
+                    if (file.size > 25 * 1024 * 1024) {
+                        showStatus('error', `⚠️ ${file.name} terlalu besar (max 25MB)`);
+                        continue;
+                    }
+
+                    if (file.type.startsWith('video/')) {
+                        if (videoCount >= MAX_VIDEO) {
+                            showStatus('error', `⚠️ Maksimal ${MAX_VIDEO} video!`);
+                            continue;
+                        }
+                        videoCount++;
+                    }
+
+                    selectedFiles.push(file);
+                    createPreview(file);
+                }
+                updateFileCount();
+            }
+
+            function createPreview(file) {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                
+                const isVideo = file.type.startsWith('video/');
+                const isImage = file.type.startsWith('image/');
+                const objectUrl = URL.createObjectURL(file);
+                
+                let mediaHtml = '';
+                if (isVideo) {
+                    mediaHtml = `<video src="${objectUrl}" muted></video>`;
+                    previewItem.classList.add('video-item');
+                } else if (isImage) {
+                    mediaHtml = `<img src="${objectUrl}" alt="Preview">`;
+                } else {
+                    mediaHtml = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#667eea;font-size:30px;"><i class="fas fa-file"></i></div>`;
+                }
+                
+                const fileType = isVideo ? '🎬 Video' : isImage ? '📸 Foto' : '📄 File';
+                
+                previewItem.innerHTML = `
+                    ${mediaHtml}
+                    <div class="file-type-badge">${fileType}</div>
+                    <div class="file-name">${file.name}</div>
+                    <button class="remove-btn" data-filename="${file.name}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                
+                filePreview.appendChild(previewItem);
+                
+                previewItem.querySelector('.remove-btn').addEventListener('click', function() {
+                    const fileName = this.dataset.filename;
+                    const index = selectedFiles.findIndex(f => f.name === fileName);
+                    if (index > -1) {
+                        selectedFiles.splice(index, 1);
+                        renderPreviews();
+                        updateFileCount();
+                    }
+                });
+            }
+
+            function renderPreviews() {
+                filePreview.innerHTML = '';
+                selectedFiles.forEach(file => createPreview(file));
+            }
+
+            function updateFileCount() {
+                const videoCount = selectedFiles.filter(f => f.type.startsWith('video/')).length;
+                const imageCount = selectedFiles.length - videoCount;
+                fileCount.textContent = `${selectedFiles.length} file (📸${imageCount} 🎬${videoCount})`;
+                if (selectedFiles.length >= MAX_FILES || videoCount >= MAX_VIDEO) {
+                    fileCount.style.color = '#ff6b6b';
+                } else {
+                    fileCount.style.color = '#667eea';
+                }
+            }
+
+            function formatRupiah(amount) {
+                return 'Rp ' + new Intl.NumberFormat('id-ID').format(amount);
+            }
+
+            function getContactInfo() {
+                const contacts = [];
+                
+                if (contactWA.value.trim()) {
+                    const waNumber = contactWA.value.replace(/[^0-9]/g, '');
+                    if (waNumber) {
+                        contacts.push({
+                            type: 'WhatsApp',
+                            icon: '📱',
+                            value: contactWA.value.trim(),
+                            link: `https://wa.me/${waNumber}`
+                        });
+                    }
+                }
+                
+                if (contactDiscord.value.trim()) {
+                    contacts.push({
+                        type: 'Discord',
+                        icon: '💬',
+                        value: contactDiscord.value.trim(),
+                        link: null
+                    });
+                }
+                
+                return contacts;
+            }
+
+            function getMention() {
+                let mentions = [];
+                
+                // @everyone
+                if (mentionEveryone.checked) {
+                    mentions.push('@everyone');
+                }
+                
+                // Tag user
+                const input = tagUser.value.trim();
+                if (input) {
+                    if (/^\d+$/.test(input)) {
+                        mentions.push(`<@${input}>`);
+                    } else if (input.startsWith('@')) {
+                        mentions.push(input);
+                    } else {
+                        mentions.push(input);
+                    }
+                }
+                
+                return mentions.length > 0 ? mentions.join(' ') + ' ' : '';
+            }
+
+            // Submit form
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                if (!productName.value.trim() || !price.value || !description.value.trim()) {
+                    showStatus('error', '⚠️ Harap isi semua field yang wajib!');
+                    return;
+                }
+
+                if (selectedFiles.length === 0) {
+                    showStatus('error', '⚠️ Upload minimal 1 file!');
+                    return;
+                }
+
+                if (!webhookUrl) {
+                    showStatus('error', '⚠️ Webhook tidak terkonfigurasi!');
+                    return;
+                }
+
+                showStatus('loading', '⏳ Mengirim produk ke store...');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+
+                try {
+                    const embedData = buildEmbedData();
+                    const formData = new FormData();
+                    
+                    selectedFiles.forEach((file, index) => {
+                        formData.append(`file${index}`, file);
+                    });
+
+                    formData.append('payload_json', JSON.stringify(embedData));
+
+                    const response = await fetch(webhookUrl, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        showStatus('success', '✅ Produk berhasil diposting ke store! 🎉');
+                        form.reset();
+                        selectedFiles = [];
+                        filePreview.innerHTML = '';
+                        updateFileCount();
+                        discountFields.classList.remove('show');
+                        document.getElementById('discountSection').classList.remove('active');
+                        discountToggle.checked = false;
+                        mentionEveryone.checked = false;
+                        contactWA.value = '';
+                        contactDiscord.value = '';
+                        tagUser.value = '';
+                    } else {
+                        const errorText = await response.text();
+                        showStatus('error', `❌ Gagal posting: ${errorText}`);
+                    }
+                } catch (error) {
+                    showStatus('error', `❌ Error: ${error.message}`);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Post ke Store';
+                }
+            });
+
+            function buildEmbedData() {
+                const priceDisplay = formatRupiah(parseInt(price.value));
+                let descriptionText = description.value.trim();
+
+                // MENTION: @everyone + tag user
+                const mentionText = getMention();
+                let content = mentionText + `**${productName.value.trim()}** tersedia!`;
+
+                if (discountToggle.checked && discountPercent.value) {
+                    const diskon = parseInt(discountPercent.value);
+                    const hargaAsli = parseInt(price.value);
+                    const hargaDiskon = Math.round(hargaAsli * (1 - diskon / 100));
+                    descriptionText += `\n\n🔥 **DISKON ${diskon}%**\n`;
+                    descriptionText += `Harga: ~~${formatRupiah(hargaAsli)}~~ → **${formatRupiah(hargaDiskon)}**\n`;
+                    descriptionText += `⏰ Berlaku: ${discountValid.value.trim() || 'Tidak terbatas'}`;
+                }
+
+                descriptionText += `\n\n📦 Stok: ${stock.value || 0} unit`;
+
+                const contacts = getContactInfo();
+                if (contacts.length > 0) {
+                    descriptionText += `\n\n📞 **Hubungi Penjual:**\n`;
+                    contacts.forEach(contact => {
+                        if (contact.link) {
+                            descriptionText += `${contact.icon} [${contact.type}](${contact.link}) - ${contact.value}\n`;
+                        } else {
+                            descriptionText += `${contact.icon} **${contact.type}:** ${contact.value}\n`;
+                        }
+                    });
+                }
+
+                return {
+                    content: content,
+                    embeds: [{
+                        title: `🛍️ ${productName.value.trim()}`,
+                        description: descriptionText,
+                        color: 0x667eea,
+                        fields: [{
+                            name: '💰 Harga',
+                            value: discountToggle.checked && discountPercent.value ? 
+                                `~~${formatRupiah(parseInt(price.value))}~~ → **${formatRupiah(Math.round(parseInt(price.value) * (1 - parseInt(discountPercent.value) / 100)))}**` : 
+                                priceDisplay,
+                            inline: true
+                        }, {
+                            name: '📦 Stok',
+                            value: `${stock.value || 0} unit`,
+                            inline: true
+                        }, {
+                            name: '🏷️ Status',
+                            value: '✅ Tersedia',
+                            inline: true
+                        }],
+                        footer: {
+                            text: 'Store Panel • Hubungi penjual untuk info lebih lanjut'
+                        },
+                        timestamp: new Date().toISOString()
+                    }]
+                };
+            }
+
+            function showStatus(type, message) {
+                statusMessage.className = 'status-message';
+                statusMessage.textContent = message;
+                statusMessage.classList.add(type);
+                statusMessage.style.display = 'block';
+
+                if (type !== 'loading') {
+                    setTimeout(() => {
+                        statusMessage.style.display = 'none';
+                    }, 8000);
+                }
+            }
+
+            document.querySelectorAll('.method-input').forEach(input => {
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
